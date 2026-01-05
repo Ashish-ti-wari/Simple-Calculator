@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A simple calculator</title>
+    <link rel="stylesheet" href="style.css" >
+</head>
+<body>
+        <table>
+            <tr><th id="inp" colspan="4"><input type="text" placeholder="000000000" id="val"></th></tr>
+            <tr>
+               <th> <input type="button" value="C" onclick="clr()"></th>
+               <th> <input type="button" value="%" onclick="pcr('%')"></th>
+               <th> <input type="button" value="C" onclick="clr()"></th>
+               <td><input type="button" value="/"  onclick="userclick('/')"></td>
+            </tr>
+            <tr>
+                <td><input type="button" value="1"  onclick="userclick(1)"></td>
+                <td><input type="button" value="2"  onclick="userclick(2)"></td>
+                <td> <input type="button" value="3"  onclick="userclick(3)"></td>
+                 <td><input type="button" value="*"  onclick="userclick('*')"></td>
+                
+            </tr>
+            <tr>
+                <td> <input type="button" value="4"  onclick="userclick(4)"></td>
+                <td> <input type="button" value="5"  onclick="userclick(5)"></td>
+                <td> <input type="button" value="6"  onclick="userclick(6)"></td>
+                <td><input type="button" value="-" onclick="userclick('-')"></td>
+            </tr>
+            <tr>
+                <td><input type="button" value="7" onclick="userclick(7)"></td>
+                <td><input type="button" value="8"  onclick="userclick(8)"></td>
+                <td><input type="button" value="9" onclick="userclick(9)"></td>
+                <td><input type="button" value="+" onclick="userclick('+')"></td>
+
+            </tr>
+            <tr>
+                <td ><input type="button" value="00"  onclick="userclick('00')"></td>
+                <td> <input type="button" value="." onclick="userclick('.')"></td>
+                <td ><input type="button" value="0"  onclick="userclick(0)"></td>
+               
+                <td><input type="button" value="=" onclick="calc()"></td>
+                
+            </tr>
+        </table>
+
+   
+
+   <script>
+function userclick(value) {
+  document.getElementById("val").value += value;
+}
+
+function calc() {
+  let expr = document.getElementById("val").value;
+
+  // Fix leading zero problem
+  expr = expr.replace(/\b0+(?=\d)/g, '');
+
+
+  try {
+    let result = Function("return " + expr)();
+    document.getElementById("val").value = result;
+  } catch (e) {
+    document.getElementById("val").value = "Error";
+  }
+}
+
+function clr() {
+  document.getElementById("val").value = '';
+}
+
+</script>
+</body>
+</html>

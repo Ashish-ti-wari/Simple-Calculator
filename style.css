@@ -1,0 +1,43 @@
+input[type="button"]{
+    height: 100%;
+    width: 100%;
+    cursor: pointer;
+    background-color: rgb(31, 31, 31);
+    color: White;
+    font-size: 30px;
+    font-weight: 600;
+    border-radius: 5px;
+    border: none;
+    
+
+}
+input[ type="text"]{
+text-align: right;
+width: 98%;
+height: 95%;
+font-size: 30px;
+padding: 0;
+padding-right: 5px;
+background-color: rgb(31, 31, 31);
+color: White;
+font-weight: 600;
+border-radius: 5px;
+border: none;
+
+}
+
+
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgb(82, 83, 83);
+    margin: 0;
+    padding: 0;
+}
+table{
+    height: 60vh;
+    width: 30vw;
+}
